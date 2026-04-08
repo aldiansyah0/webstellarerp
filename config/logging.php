@@ -118,6 +118,20 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'operations' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/operations.log'),
+            'level' => env('LOG_OPERATIONS_LEVEL', 'info'),
+            'days' => env('LOG_OPERATIONS_DAYS', 30),
+            'replace_placeholders' => true,
+        ],
+
+        'alerts' => [
+            'driver' => 'stack',
+            'channels' => explode(',', (string) env('LOG_ALERT_CHANNELS', 'daily')),
+            'ignore_exceptions' => false,
+        ],
+
         'null' => [
             'driver' => 'monolog',
             'handler' => NullHandler::class,
